@@ -1,0 +1,28 @@
+{% extends 'teachers/base.html' %}
+
+{% block body_class %}teacher-form-page{% endblock %}
+
+{% block content %}
+<div class="container mt-4 teacher-form-page-content">
+    <section class="page-heading form-page-heading">
+        <div>
+            <p class="eyebrow">FACULTY ARCHIVE</p>
+            <h1>Retire this profile?</h1>
+            <p class="page-description">This faculty profile will be removed from the archive.</p>
+        </div>
+    </section>
+
+    <form id="delete-teacher-form" class="teacher-form" method="POST">
+        {% csrf_token %}
+        <div class="delete-summary">
+            <p>Profile selected for removal:</p>
+            <strong>{{ teacher.teacher_id }} / {{ teacher.first_name }} {{ teacher.last_name }}</strong>
+            <p class="mb-0 mt-2">{{ teacher.email }} / {{ teacher.department }}</p>
+        </div>
+        <div class="teacher-form-actions">
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">Remove profile</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Systems Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --ink: #54213C; --muted: #9A687F; --paper: #FFF; --canvas: #FFF1F7; --pink: #EC4899; --pink-dark: #BE185D; }
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 88% 5%, #fff 0, transparent 35rem), var(--canvas); color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+        .site-header { background: var(--paper); box-shadow: 0 6px 20px rgb(0 0 0 / 5%); }
+        .site-header::before { display: block; height: 3px; background: linear-gradient(90deg, #EC4899, #F9A8D4 45%, #FFF1F7); content: ""; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; }
+        .brand { padding: .9rem 0; color: var(--ink); font-size: 1.2rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+        .header-note, .eyebrow { color: var(--pink-dark); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+        main { flex: 1; width: min(100% - 2rem, 1100px); margin: auto; padding: clamp(3rem, 8vh, 6rem) 0; }
+        .portal-intro { margin-bottom: 2rem; }
+        h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 750; letter-spacing: -.06em; }
+        .page-description { margin-top: .65rem; color: var(--muted); font-size: 1.05rem; }
+        .portal-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+        .portal-option { display: flex; min-height: 270px; flex-direction: column; align-items: flex-start; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid #F8D4E4; border-radius: 1.25rem; background: linear-gradient(145deg, var(--paper), #FFF8FB); box-shadow: 0 16px 38px rgb(190 71 121 / 10%); }
+        .portal-option-mark { display: grid; width: 2.7rem; height: 2.7rem; margin-bottom: 1.4rem; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--pink-dark)); color: var(--paper); font-weight: 700; }
+        .portal-option h2 { margin: 0; font-size: 1.7rem; }
+        .portal-option > p:not(.eyebrow) { margin: .4rem 0 1.4rem; color: var(--muted); }
+        .portal-button { display: inline-flex; align-items: center; gap: .7rem; margin-top: auto; padding: .75rem 1rem; border-color: var(--pink); background: var(--pink); }
+        footer { padding: 1rem; background: var(--paper); color: var(--muted); text-align: center; }
+        @media (max-width: 650px) { .portal-options { grid-template-columns: 1fr; } .portal-option { min-height: 230px; } }
+        :root { --ink:#49363b; --muted:#947d83; --paper:#fffdfc; --canvas:#fff7f8; --pink:#d9798a; --pink-dark:#c7687b; }
+        body { background:var(--canvas); color:var(--ink); font-family:"Segoe UI", Inter, sans-serif; }
+        .site-header { position:relative; border-bottom:3px solid #e88f9d; background:#fffdfc; box-shadow:none; }
+        .site-header::before { display:none; }
+        .brand { color:#49363b; letter-spacing:.02em; }
+        .header-note,.eyebrow { color:#c7687b; }
+        .header-note { padding:.45rem .8rem; border-radius:999px; background:#fff0f2; color:#a95465; }
+        main { width:min(100% - 2rem, 1100px); padding:clamp(3rem,10vh,7rem) 0; }
+        .portal-intro { margin-bottom:2rem; padding:clamp(1.5rem,4vw,2.8rem); border:1px solid #f4d5da; border-radius:22px; background:linear-gradient(120deg,#ffe6e9 0%,#fff0f2 58%,#fffdfc 100%); box-shadow:0 14px 35px rgb(180 100 115 / 8%); }
+        h1 { color:#49363b; }
+        .portal-option { border:1px solid #B8326A; border-top:4px solid #B8326A; border-radius:12px; background:#fffdfc; box-shadow:0 8px 24px rgb(149 27 85 / 10%); }
+        .portal-option-mark { border-radius:9px; background:#fff0f2; color:#c7687b; box-shadow:none; }
+        .portal-option h2 { color:#49363b; }
+        .portal-button { border-color:#d9798a; background:#d9798a; border-radius:7px; }
+        .portal-button:hover { border-color:#c7687b; background:#c7687b; }
+        footer { background:#fffdfc; color:#947d83; }
+        :root { --ink:#34232c; --muted:#705864; --canvas:#F8E7EE; --pink:#A5235E; --pink-dark:#861746; --pink-border:#A5235E; }
+        body { background:#F8E7EE; color:var(--ink); }
+        .site-header { border-bottom:2px solid #A5235E; box-shadow:0 5px 18px rgb(149 27 85 / 12%); }
+        .site-header::before { height:4px; background:#A5235E; }
+        .brand { color:var(--ink); }
+        .header-note,.eyebrow { color:var(--pink-dark); }
+        .portal-intro { border-color:#C66A91; border-radius:16px; background:#F3C7D8; box-shadow:0 10px 26px rgb(149 27 85 / 15%); }
+        .portal-intro h1,.portal-option h2 { color:var(--ink); }
+        .portal-option { border-color:var(--pink-border); border-top-color:var(--pink-border); border-radius:12px; background:#FFF7FA; box-shadow:0 7px 22px rgb(149 27 85 / 9%); }
+        .portal-option-mark { background:#f8eaf0; color:var(--pink-dark); }
+        .portal-button { border-color:#861746; background:#A5235E; color:#fff; box-shadow:0 6px 15px rgb(149 27 85 / 25%); }
+        .portal-button:hover { border-color:#70123B; background:#861746; }
+        .btn:focus,.btn:focus-visible,.btn:active:focus { outline:0; box-shadow:0 0 0 .22rem rgb(196 61 120 / 36%) !important; }
+        .portal-button:active { border-color:#70123B !important; background:#70123B !important; color:#fff !important; }
+        footer { border-top:1px solid #eadde3; color:var(--muted); }
+        @media (max-width:650px) { main { padding:2rem 0; } .portal-intro { border-radius:16px; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">CAMPUS / RECORDS</a>
+            <span class="header-note">Choose a space</span>
+        </div>
+    </header>
+    <main>
+        <section class="portal-intro">
+            <p class="eyebrow">THE CAMPUS DESK</p>
+            <h1>Your people, in one place.</h1>
+            <p class="page-description">Pick a collection to explore, update, or grow.</p>
+        </section>
+        <section class="portal-options" aria-label="Choose a management system">
+            <article class="portal-option">
+                <div class="portal-option-mark" aria-hidden="true">S</div>
+                <p class="eyebrow">01 / LEARNERS</p>
+                <h2>Student stories</h2>
+                <p>Browse learner profiles, study programs, and year groups.</p>
+                <a class="btn btn-primary portal-button" href="/students/list/">Explore learners <span aria-hidden="true">&#8594;</span></a>
+            </article>
+            <article class="portal-option">
+                <div class="portal-option-mark" aria-hidden="true">T</div>
+                <p class="eyebrow">02 / FACULTY</p>
+                <h2>Teaching community</h2>
+                <p>Meet the faculty and find their academic homes and contact details.</p>
+                <a class="btn btn-primary portal-button" href="/teachers/list/">Explore faculty <span aria-hidden="true">&#8594;</span></a>
+            </article>
+        </section>
+    </main>
+    <footer>Copyright: SMDS Django Final Project</footer>
+</body>
+</html>

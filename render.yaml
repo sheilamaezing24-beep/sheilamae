@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sheilamae
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python student_information_system/manage.py collectstatic --no-input
+    startCommand: python student_information_system/manage.py migrate --noinput && gunicorn --chdir student_information_system student_information_system.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sheilamae-db
+          property: connectionString
+
+databases:
+  - name: sheilamae-db
+    databaseName: sheilamae
+    user: sheilamae
+    plan: free
